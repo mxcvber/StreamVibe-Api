@@ -13,7 +13,7 @@ import { movieRatingWhere } from './utils/movie-rating-filter';
 import {
   movieCursorSelect,
   movieSortQuery,
-  type MovieOrder,
+  type MovieSort,
 } from './utils/movie-sort';
 
 @Injectable()
@@ -96,7 +96,7 @@ export class MoviesService {
   ): Promise<MovieListDto> {
     await this.assertGenreExists(genreId);
 
-    return this.findPage('released', { genres: { some: { genreId } } }, page);
+    return this.findPage('newest', { genres: { some: { genreId } } }, page);
   }
 
   async findTopTenMoviesByGenre(genreId: number): Promise<TopTenMovieDto[]> {
@@ -116,7 +116,7 @@ export class MoviesService {
   }
 
   private async findPage(
-    order: MovieOrder,
+    order: MovieSort,
     filter: Prisma.MovieWhereInput,
     { cursor, limit }: CursorPageQueryDto,
   ): Promise<MovieListDto> {

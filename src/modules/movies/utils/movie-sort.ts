@@ -1,10 +1,13 @@
 import { Prisma } from '../../../generated/prisma/client';
 
-export const MOVIE_SORTS = ['popular', 'top-rated', 'newest'] as const;
+export const MOVIE_SORTS = [
+  'popular',
+  'top-rated',
+  'newest',
+  'upcoming',
+] as const;
 
 export type MovieSort = (typeof MOVIE_SORTS)[number];
-
-export type MovieOrder = MovieSort | 'released';
 
 export const movieCursorSelect = {
   id: true,
@@ -21,7 +24,7 @@ type MovieSortQuery = {
 };
 
 export function movieSortQuery(
-  order: MovieOrder,
+  order: MovieSort,
   cursor: MovieCursor | undefined,
 ): MovieSortQuery | null {
   const releaseDate = cursor?.releaseDate;
@@ -51,7 +54,7 @@ export function movieSortQuery(
         orderBy: [{ voteAverage: 'desc' }, { id: 'desc' }],
       };
 
-    case 'newest':
+    case 'upcoming':
       // Without a release date a movie is never upcoming.
       if (releaseDate === null) return null;
       return {
@@ -66,7 +69,7 @@ export function movieSortQuery(
         orderBy: [{ releaseDate: 'asc' }, { id: 'asc' }],
       };
 
-    case 'released':
+    case 'newest':
       if (releaseDate === null) return null;
       return {
         where: {

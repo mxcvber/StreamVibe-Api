@@ -123,7 +123,8 @@
               "enum": [
                 "popular",
                 "top-rated",
-                "newest"
+                "newest",
+                "upcoming"
               ]
             }
           },
@@ -253,7 +254,7 @@
         ]
       }
     },
-    "/api/v1/movies/{id}/genre/top-10": {
+    "/api/v1/movies/{id}/genre/top-ten": {
       "get": {
         "operationId": "MoviesController_findTopTenMoviesByGenre",
         "parameters": [

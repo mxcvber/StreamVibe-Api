@@ -47,13 +47,13 @@ the app runs. Query and index details: `.claude/rules/queries.md`.
 | `GET /carousel/trending-now` | `findTrendingNowMovies` | 20 movies, from the 100 newest released by today | most popular first |
 | `GET /carousel/new-releases` | `findNewReleases` | 20 movies released by today | newest first |
 | `GET /carousel/must-watch` | `findMustWatchMovies` | 16 movies | highest `weighted_rating` first |
-| `GET /movies` | `findAll` | a cursor page of the whole catalog, optionally one star `rating` | `sort`: `popular` (default), most popular first; `top-rated`, highest `voteAverage` first, however few votes; or `newest`, which lists upcoming movies only, soonest first |
+| `GET /movies` | `findAll` | a cursor page of the whole catalog, optionally one star `rating` | `sort`: `popular` (default), most popular first; `top-rated`, highest `voteAverage` first, however few votes; `newest`, released movies, latest first; or `upcoming`, unreleased movies only, soonest first |
 | `GET /movies/:id` | `findOne` | one movie's page, minus its reviews; 404 for an unknown id | — |
 | `GET /movies/:id/genre` | `findMoviesByGenre` | a cursor page of a genre's released movies; 404 for an unknown genre | newest first |
-| `GET /movies/:id/genre/top-10` | `findTopTenMoviesByGenre` | a genre's 10 most popular movies; 404 for an unknown genre | most popular first |
+| `GET /movies/:id/genre/top-ten` | `findTopTenMoviesByGenre` | a genre's 10 most popular movies; 404 for an unknown genre | most popular first |
 
 - `:id` is a TMDB **movie** id on `/movies/:id`, but a TMDB **genre** id on `/movies/:id/genre`
-  and `/movies/:id/genre/top-10`.
+  and `/movies/:id/genre/top-ten`.
 - An `:id` or `cursor` that isn't a positive Postgres `integer` is a 400; an unknown id is a 404,
   and an unknown cursor an empty page.
 - `/docs` (Swagger UI) and `/docs-json` sit outside the prefix.

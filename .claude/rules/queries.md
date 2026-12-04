@@ -16,7 +16,7 @@ paths:
   - `(popularity DESC, id DESC)`: `/movies?sort=popular`, a genre's top 10.
   - `(weighted_rating DESC, id DESC)`: the must-watch carousel.
   - `(release_date DESC, id DESC) WHERE release_date IS NOT NULL`: new releases, a genre's list,
-    and `newest`, which scans it backwards for its ascending order.
+    `newest`, and `upcoming`, which scans it backwards for its ascending order.
 - `sort=top-rated` is the exception, by the author's choice (2026-11-25): raw `vote_average` with
   no vote floor, so a movie averaging 9.0 over four votes ranks near the top. No index covers
   `(vote_average DESC, id DESC)`, so Postgres sorts the table for each page. Rank any other
@@ -39,9 +39,9 @@ paths:
 ## Cursor pagination
 
 Every paginated movie list goes through `MoviesService.findPage`: an ordering from
-`movieSortQuery`, a filter, and the page built by `toMovieList`. A new list adds its ordering (and
-the column to `movieCursorSelect`) and calls it, as `findMoviesByGenre` does with `released`, an
-ordering that `sort` doesn't accept.
+`movieSortQuery`, a filter, and the page built by `toMovieList`. A new list adds its ordering to
+`MOVIE_SORTS` and `movieSortQuery` (and the column to `movieCursorSelect`) and calls it, as
+`findMoviesByGenre` does with `newest`. Every ordering is also a `sort` value.
 
 - The cursor is the last item's id, returned as `nextCursor` (null on the last page).
 - `findPage` looks the cursor movie up first, for its sort values (`movieCursorSelect`). An id
@@ -60,7 +60,7 @@ ordering that `sort` doesn't accept.
     nullable, and neither `nulls: 'last'` nor a not-null filter helps (all seen in the query log).
     Page 2 of Drama loaded 113 rows to return 50, from a 539-movie catalog.
   - `skip: 1` assumes the cursor movie is still in the list. When the filter excludes it, a row is
-    lost, or, paging in memory, the whole page: a movie leaves `newest` on its release day.
+    lost, or, paging in memory, the whole page: a movie leaves `upcoming` on its release day.
   - Its predicate, `(col = v AND id <= c) OR col < v`, is an OR that Postgres can only apply as a
     Filter, so on its own it walks the index from the top: measured 20 ms and 4,400 rows removed
     at depth 4,400, against 0.08 ms with the bound.
@@ -70,7 +70,7 @@ ordering that `sort` doesn't accept.
 - "Today" is `new Date()`, per request. The pg adapter sends a Date for a DATE column through
   its UTC getters, so it is the UTC date (TMDB release dates carry no time zone), and a movie
   dated today counts as released. The catalog holds announced movies up to a year out: released
-  lists filter `lte: today`, `newest` filters `gt: today`.
+  lists filter `lte: today`, `upcoming` filters `gt: today`.
 - DATE comes back as UTC midnight. Send it through `toCalendarDate` ("YYYY-MM-DD") so a browser
   west of UTC doesn't show the day before. `lte` excludes null, hence the `!` in
   `findNewReleases`.

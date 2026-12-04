@@ -29,7 +29,7 @@ export class MoviesController {
     return this.moviesService.findMoviesByGenre(id, query);
   }
 
-  @Get(':id/genre/top-10')
+  @Get(':id/genre/top-ten')
   findTopTenMoviesByGenre(
     @Param() { id }: IdParamDto,
   ): Promise<TopTenMovieDto[]> {
