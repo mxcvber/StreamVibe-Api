@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { setTimeout as sleep } from 'node:timers/promises';
+import type { Env } from '../config/env.schema';
 import { RateLimiter } from './rate-limiter';
 import { describeError, TmdbFatalError, TmdbRequestError } from './tmdb.errors';
 import {
@@ -31,11 +32,11 @@ export class TmdbClient {
   private readonly headers: Record<string, string>;
   private requestCount = 0;
 
-  constructor(config: ConfigService) {
+  constructor(config: ConfigService<Env, true>) {
     this.headers = {
       // getOrThrow: the schema leaves the token optional so the API can boot
       // without one, so this is where a missing value fails, by name.
-      Authorization: `Bearer ${config.getOrThrow<string>('TMDB_ACCESS_TOKEN')}`,
+      Authorization: `Bearer ${config.getOrThrow('TMDB_ACCESS_TOKEN', { infer: true })}`,
       Accept: 'application/json',
     };
   }

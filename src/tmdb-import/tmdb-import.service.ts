@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import type { Env } from '../config/env.schema';
 import {
   SyncRun,
   SyncRunStatus,
@@ -67,7 +68,7 @@ export class TmdbImportService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly config: ConfigService,
+    private readonly config: ConfigService<Env, true>,
     private readonly client: TmdbClient,
     private readonly exportService: TmdbExportService,
     private readonly writer: ChunkWriter,
@@ -84,7 +85,7 @@ export class TmdbImportService {
   }
 
   async run(): Promise<void> {
-    const topN = this.config.getOrThrow<number>('TMDB_IMPORT_TOP_N');
+    const topN = this.config.getOrThrow('TMDB_IMPORT_TOP_N', { infer: true });
     const genreIds = await this.syncGenres();
     const run = await this.startOrResumeRun();
 

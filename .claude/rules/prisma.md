@@ -34,8 +34,9 @@ paths:
 - What extending costs: `$on('query', …)` is unusable. The generated constructor derives its
   event union from the options type, an `extends` clause instantiates that generic with its
   defaults, and the inherited method becomes `$on<V extends never>`, which accepts no event. So
-  queries log straight to stdout through the `log` option rather than Nest's `Logger`, and only
-  when `NODE_ENV` is `development`.
+  the `log` option, `['warn', 'error']`, writes straight to stdout rather than through Nest's
+  `Logger`. SQL query logging is off (the author's choice, 2026-12-04: it cluttered the dev
+  terminal); add `'query'` to `log` to see the SQL while debugging a query.
 - `config` is a plain constructor parameter, not a `private readonly` one: parameter properties
   are assigned only after `super()` returns, and the URL is needed inside that call.
 - `onModuleInit` runs `SELECT 1` after `$connect()`. `PrismaPg` wraps a lazy pool, so

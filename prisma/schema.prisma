@@ -55,8 +55,8 @@ model Movie {
 
   // IMDb-style Bayesian rating, (v/(v+m))·R + (m/(v+m))·C, computed once at
   // import. Sorting by raw vote_average surfaces 10.0 movies with two votes; this
-  // pulls low-vote movies toward the catalog mean, so "Top rated" needs neither a
-  // vote-count filter nor an extra index.
+  // pulls low-vote movies toward the catalog mean, so the must-watch carousel
+  // needs neither a vote-count filter nor an extra index.
   weightedRating Float @default(0) @map("weighted_rating")
 
   // StreamVibe's own rating.

@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
+import type { Env } from '../config/env.schema';
 import { Prisma, PrismaClient } from '../generated/prisma/client';
 
 @Injectable()
@@ -15,15 +16,12 @@ export class PrismaService
 {
   private readonly logger = new Logger(PrismaService.name);
 
-  constructor(config: ConfigService) {
+  constructor(config: ConfigService<Env, true>) {
     super({
       adapter: new PrismaPg({
-        connectionString: config.getOrThrow<string>('DATABASE_URL'),
+        connectionString: config.getOrThrow('DATABASE_URL', { infer: true }),
       }),
-      log:
-        config.getOrThrow<string>('NODE_ENV') === 'development'
-          ? (['query', 'warn', 'error'] satisfies Prisma.LogLevel[])
-          : (['warn', 'error'] satisfies Prisma.LogLevel[]),
+      log: ['warn', 'error'] satisfies Prisma.LogLevel[],
     });
   }
 

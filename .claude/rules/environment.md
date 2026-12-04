@@ -11,14 +11,17 @@ paths:
 ## Variables
 
 `src/config/env.schema.ts` (zod) is the contract, validated by `ConfigModule` once at boot. Its
-coercions apply to the values `ConfigService` serves, so `getOrThrow<number>('PORT')` really
-returns a number. Read config with `getOrThrow`, never `get` or `process.env`: a missing value
-then fails by name instead of turning into `undefined` further downstream. There is no
-`.env.example`; this list is the template.
+coercions apply to the values `ConfigService` serves, so `getOrThrow('PORT', { infer: true })`
+really returns a number. Inject `ConfigService<Env, true>` (`Env` is the schema's inferred type;
+`true` because both module roots validate) and pass `{ infer: true }`: `tsc` then checks the key
+and takes the type from the schema, where a bare `getOrThrow<number>('PORT')` checks neither.
+Read config with `getOrThrow`, never `get` or `process.env`: a missing value then fails by name
+instead of turning into `undefined` further downstream. There is no `.env.example`; this list
+is the template.
 
-- `NODE_ENV`, required, no default on purpose: `PrismaService` logs every SQL query in
-  `development`, so a silent fallback would make `start:prod` print every statement it runs.
-  Each environment declares itself: `production` wherever `dist/main` runs, and for the import.
+- `NODE_ENV`, required, no default: each environment declares itself (`production` wherever
+  `dist/main` runs). Nothing reads it yet; it used to switch on Prisma's SQL query log, which is
+  now off everywhere. It stays as the switch for later dev/prod differences.
 - `PORT`, default 4000: clear of 3000, which `next dev` owns in `../web`. The web's `API_URL` is
   `http://localhost:4000/api/v1`, so change both together.
 - `DATABASE_URL`: `postgresql://…` on host port 5433. Its credentials must match

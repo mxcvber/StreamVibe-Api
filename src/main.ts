@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import type { Env } from './config/env.schema';
 import { API_PREFIX, createOpenApiDocument } from './openapi';
 
 async function bootstrap(): Promise<void> {
@@ -20,7 +21,7 @@ async function bootstrap(): Promise<void> {
 
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 
-  const config = app.get(ConfigService);
+  const config = app.get<ConfigService<Env, true>>(ConfigService);
 
   SwaggerModule.setup('docs', app, createOpenApiDocument(app));
 
@@ -28,7 +29,7 @@ async function bootstrap(): Promise<void> {
   // therefore PrismaService's $disconnect(). Off by default.
   app.enableShutdownHooks();
 
-  await app.listen(config.getOrThrow<number>('PORT'));
+  await app.listen(config.getOrThrow('PORT', { infer: true }));
 }
 
 void bootstrap();

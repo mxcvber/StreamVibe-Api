@@ -11,7 +11,7 @@ interface WeightedRatingResult {
 
 // Which vote-count quantile becomes m. High enough that only well-voted
 // movies escape the pull toward the mean; self-calibrating, so a 300-movie
-// smoke import and the full catalog both get a sensible "Top rated".
+// smoke import and the full catalog both get a sensible must-watch ranking.
 const MINIMUM_VOTES_QUANTILE = 0.9;
 
 /**

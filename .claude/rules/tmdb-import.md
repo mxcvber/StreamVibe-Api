@@ -17,9 +17,6 @@ import and the only code that calls TMDB. What it stores: `.claude/docs/data-mod
   from TMDB, so `TmdbImportModule` is wired only there, and a CLI run creates no controllers.
 - It runs from `dist/`: `npm run build` first, with `npm run dev` stopped (both write `dist/`,
   and `deleteOutDir` wipes it). Later rebuilds don't affect a running import.
-- Run it as `NODE_ENV=production npm run import:tmdb` (PowerShell:
-  `$env:NODE_ENV='production'; npm run import:tmdb`), or the development query log prints every
-  bulk INSERT with its parameters.
 - Ctrl+C finishes and commits the chunk in flight; run the command again to resume. The handler
   is `process.on('SIGINT')`, not `once`: the terminal signals the whole process group and
   `npm run` forwards its own copy, so one Ctrl+C can arrive twice, and with `once` the second

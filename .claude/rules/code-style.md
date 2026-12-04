@@ -32,5 +32,6 @@ paths:
   The author's VS Code user setting writes type-only auto-imports, which suits `../web`;
   `.vscode/settings.json` turns that off here. Whether a file move's import rewrite obeys the
   setting is unverified, so check the diff after moving files.
-- Read config with `ConfigService.getOrThrow`. `main.ts` ends with `void bootstrap()`; a CLI
-  script ends with `main().catch(…)`, which logs and sets `process.exitCode = 1`.
+- Read config with `ConfigService<Env, true>` and `getOrThrow(key, { infer: true })`. `main.ts`
+  ends with `void bootstrap()`; a CLI script ends with `main().catch(…)`, which logs and sets
+  `process.exitCode = 1`.

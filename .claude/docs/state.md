@@ -4,8 +4,7 @@
 
 - Endpoints (`architecture.md`): the four carousels (`top-in-genres`, `trending-now`,
   `new-releases`, `must-watch`), the cursor-paginated catalog (`/movies` with `sort` and
-  `rating`), the movie page (`/movies/:id`, everything but reviews), and a genre's list and top
-  10.
+  `rating`), the movie page (`/movies/:id`, everything but reviews), and a genre's list and top 10.
 - Swagger UI at `/docs`, and `openapi.json` generated from the same document.
 - The resumable TMDB import (`npm run import:tmdb`), including the weighted rating.
 - Environment validation at boot, and the Docker Compose stack (Postgres 18, Redis 8.2).
@@ -24,6 +23,7 @@ reads or writes them yet.
 ## Not built yet
 
 The order is the author's call.
+
 - Auth: password and Google/GitHub sign-in, rotating refresh tokens, and the job that purges
   expired ones.
 - Reviews, with the counter maintenance and the account-deletion transaction, and the
@@ -59,8 +59,4 @@ movie page's reviews.
 - No TMDB attribution is shown anywhere: the OpenAPI description dropped "This product uses the
   TMDB API but is not endorsed or certified by TMDB", and `../web` has no notice either. TMDB's
   API terms ask apps to show it.
-- `Env` (`env.schema.ts`) is exported but nothing imports it: `ConfigService` calls type their
-  value by hand (`getOrThrow<number>('PORT')`).
-- The comment on `weightedRating` in `schema.prisma` says it serves "Top rated", which orders by
-  `vote_average`.
 - There is no `.env.example`: `.claude/rules/environment.md` lists the variables.
