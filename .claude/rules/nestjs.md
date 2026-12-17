@@ -27,6 +27,13 @@ paths:
 - The global `ValidationPipe({ whitelist: true, transform: true })`: `whitelist` drops
   properties no DTO declares, and `transform` hands handlers the DTO instance. Without it,
   query params arrive as strings and DTO defaults never apply.
+- The global `LoggingInterceptor` (`src/common/interceptors/`) logs one line per handled request:
+  `Controller.handler METHOD url duration`, plus the status on an error (4xx `warn`, 5xx
+  `error`). It times `next.handle()`: the pipes, the handler and its queries, not guards or JSON
+  serialization. An interceptor rather than middleware because the goal is handler time, and only
+  an interceptor knows which handler ran; a URL with no route or a request a guard rejects logs
+  nothing. It never logs headers or bodies (tokens, the Stripe raw body). When `CacheInterceptor`
+  arrives, the two's order decides whether cache hits are timed.
 - `app.enableShutdownHooks()` makes SIGINT and SIGTERM run `onModuleDestroy`, and with it
   `PrismaService`'s `$disconnect()`. Nest leaves it off by default.
 - `ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema })`: global, so feature

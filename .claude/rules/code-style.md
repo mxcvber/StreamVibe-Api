@@ -12,8 +12,8 @@ paths:
   plain function modules in `utils/` (`movie-sort.ts`). Shared code and infrastructure stay at
   the top of `src/`: `common/`, `config/`, `prisma/`, `tmdb-import/` and `cli/`.
 - Code lives with the feature that uses it. `common/` holds only what several modules share, or
-  what belongs to no feature: `constants.ts`, `dto/` (`MoviePosterDto`, `IdParamDto`) and `utils/`
-  (`toCalendarDate`). `CursorPageQueryDto` is in `movies/dto/` because only movie lists page so
+  what belongs to no feature: `constants.ts`, `dto/` (`MoviePosterDto`, `IdParamDto`),
+  `interceptors/` (`LoggingInterceptor`) and `utils/` (`toCalendarDate`). `CursorPageQueryDto` is in `movies/dto/` because only movie lists page so
   far; it moves to `common/dto/` when a second module pages.
 - A DTO file is named after its main class (`top-ten-movie.dto.ts`, `TopTenMovieDto`), and a
   carousel's class and handler after its route: `/carousel/new-releases` is

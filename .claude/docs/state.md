@@ -6,6 +6,7 @@
   `new-releases`, `must-watch`), the cursor-paginated catalog (`/movies` with `sort` and
   `rating`), the movie page (`/movies/:id`, everything but reviews), and a genre's list and top 10.
 - Swagger UI at `/docs`, and `openapi.json` generated from the same document.
+- A log line per handled request with the handler's duration (`LoggingInterceptor`, `nestjs.md`).
 - The resumable TMDB import (`npm run import:tmdb`), including the weighted rating.
 - Environment validation at boot, and the Docker Compose stack (Postgres 18, Redis 8.2).
 - Data: the local database holds 539 movies (1,534 movie–genre rows, 115,203 credits, 73,089

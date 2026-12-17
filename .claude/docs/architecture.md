@@ -133,7 +133,7 @@ What values mean, which `openapi.json` doesn't say.
 - `src/prisma/`: `PrismaModule`, `PrismaService`. The generated client is in
   `src/generated/prisma/`.
 - `src/common/`, what modules share: `constants.ts` (`POSTGRES_INT_MAX`), `dto/` (`IdParamDto`,
-  `MoviePosterDto`) and `utils/` (`toCalendarDate`).
+  `MoviePosterDto`), `interceptors/` (`LoggingInterceptor`) and `utils/` (`toCalendarDate`).
 - `src/modules/carousel/`: `CarouselController`, `CarouselService` (`TRENDING_NOW_WINDOW`) and
   `dto/`, one DTO per route.
 - `src/modules/movies/`: `MoviesController`, `MoviesService` (`findPage`), and:
